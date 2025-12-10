@@ -19,12 +19,22 @@ fn validate_user_input(message: &str) -> String {
     "foo".to_owned()
 }
 
+fn ask_user_mail(message: &str)-> String{
+    let mut input = ask_user_input(message);
+    while !input.contains("@student.howest.be"){
+        println!("Invalid email given");
+        input = ask_user_input("Please enter a valid email");
+        
+    }
+    input
+}
+
 
 pub fn ask_user_for_data() -> Credentials {
     Credentials {
         exam_name: ask_user_input("Please enter the exam name: "),
         exam_password: ask_user_input("Please enter the exam pass: "),
-        user_mail: ask_user_input("Please enter your student mail: "),
+        user_mail: ask_user_mail("Please enter your student mail: "),
         session_id: "".to_string()
     }
 }

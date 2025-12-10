@@ -6,13 +6,21 @@ use regex::Regex;
 
 use crate::utils::server_tools::ServerApi;
 
-const INVALID: [&str; 5] = ["chatgpt", "deepseek", "copilot", "claude", "gemini"];
+const INVALID: [&str; 6] = 
+    ["chatgpt",
+        "deepseek",
+        "copilot",
+        "claude",
+        "gemini",
+        "grok"
+    ];
 
 
-pub fn check_if_tesseract_exists() ->bool{
-    Command::new("tesseract")
+pub fn check_if_tesseract_exists() -> Result<(), String>{
+    let _ = Command::new("tesseract")
         .output()
-        .is_ok()
+        .map_err(|_| "Tesseract not found".to_owned())?;
+    Ok(())
 }
 
 fn take_screenshots() -> Vec<RgbaImage> {

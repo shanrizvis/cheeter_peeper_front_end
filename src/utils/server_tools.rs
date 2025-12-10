@@ -54,20 +54,15 @@ impl ServerApi {
         Ok(())
     }
 
-    pub async fn check_if_server_is_up(&self) -> bool {
+    pub async fn check_if_server_is_up(&self) -> Result<(), String> {
         // todo: this client builder is redundant but the timeout is needed
         let client = Client::builder()
             .timeout(Duration::from_secs(2))
             .build()
             .unwrap();
-
-        match client.get(&self.url).send().await {
-            Ok(_) => true,
-            Err(_) => {
-                println!("Connection with server could not be established!");
-                false
-            }
-        }
+        client.get(&self.url).send().await.map_err(|_| "Server could not be reached".to_owned())?;
+        Ok(())
+    
     }
 
     async fn authenticate_to_server(&self, credentials: &Credentials) -> Result<Option<String>, reqwest::Error> {
@@ -86,7 +81,7 @@ impl ServerApi {
         }
     }
 
-    pub async fn try_authenticate_3_times(&mut self) -> bool {
+    pub async fn try_authenticate_3_times(&mut self) -> Result<(), String> {
         for _ in 0..3 {
             let credentials = ask_user_for_data();
             match self.authenticate_to_server(&credentials).await {
@@ -94,18 +89,17 @@ impl ServerApi {
                     //println!("Got id: {}", id);
                     self.credentials = credentials;
                     self.credentials.set_session_id(id);
-                    return true;
+                    return Ok(());
                 }
                 Ok(None) => {
                     println!("Wrong credentials, try again: ");
                 }
                 Err(e) => {
-                    println!("Error: {}", e);
-                    return false;
+                    return Err("Unexpected Error: Try again later".to_owned());
                 }
             }
         }
-        false
+        Err("To many failed attempts".to_owned())
     }
 
 

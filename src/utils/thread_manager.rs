@@ -8,8 +8,8 @@ use tokio::runtime::Runtime;
 
 use crate::utils::i_o;
 
-const SCREEN_SHOT_INTERVAL: Duration = Duration::from_mins(1);
-const HEARTBEAT_INTERVAL: Duration = Duration::from_mins(5);
+const SCREEN_SHOT_INTERVAL: Duration = Duration::from_secs(1);
+const HEARTBEAT_INTERVAL: Duration = Duration::from_secs(5);
 
 pub struct ThreadHandler {
     is_running: Arc<AtomicBool>,
