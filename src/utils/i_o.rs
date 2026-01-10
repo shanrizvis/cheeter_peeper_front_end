@@ -19,12 +19,11 @@ fn validate_user_input(message: &str) -> String {
     "foo".to_owned()
 }
 
-fn ask_user_mail(message: &str)-> String{
+fn ask_user_mail(message: &str) -> String {
     let mut input = ask_user_input(message);
-    while !input.contains("@student.howest.be"){
+    while !input.contains("howest.be") {
         println!("Invalid email given");
         input = ask_user_input("Please enter a valid email");
-        
     }
     input
 }
@@ -35,12 +34,12 @@ pub fn ask_user_for_data() -> Credentials {
         exam_name: ask_user_input("Please enter the exam name: "),
         exam_password: ask_user_input("Please enter the exam pass: "),
         user_mail: ask_user_mail("Please enter your student mail: "),
-        session_id: "".to_string()
+        session_id: "".to_string(),
     }
 }
 
-pub fn ask_user_to_stop(){
-    let end_text = "END-MY-SUFFERING";
+pub fn ask_user_to_stop() {
+    let end_text = "STOP-EXAM";
     println!("To shutdown this program type the following text: ");
     println!("{}", end_text);
 
@@ -56,3 +55,4 @@ pub fn ask_user_to_stop(){
         }
     }
 }
+

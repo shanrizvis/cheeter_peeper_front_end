@@ -19,10 +19,10 @@ pub struct ServerApi {
 
 
 impl ServerApi {
-    pub fn new(server_url: &str) -> Self {
+    pub fn new(server_url: String) -> Self {
         Self {
             client: Client::new(),
-            url: server_url.to_owned(),
+            url: server_url,
             credentials: Credentials {
                 exam_name: "".to_string(),
                 exam_password: "".to_string(),

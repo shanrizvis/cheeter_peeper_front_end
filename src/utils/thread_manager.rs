@@ -8,8 +8,8 @@ use tokio::runtime::Runtime;
 
 use crate::utils::i_o;
 
-const SCREEN_SHOT_INTERVAL: Duration = Duration::from_secs(1);
-const HEARTBEAT_INTERVAL: Duration = Duration::from_secs(5);
+const SCREEN_SHOT_INTERVAL: Duration = Duration::from_secs(1*60);
+const HEARTBEAT_INTERVAL: Duration = Duration::from_secs(5*60);
 
 pub struct ThreadHandler {
     is_running: Arc<AtomicBool>,
@@ -58,7 +58,7 @@ impl ThreadHandler {
         self.threads.push(thread::spawn(move || {
             let rt = Runtime::new().unwrap();
             let mut last_run = Instant::now();
-            let interval = Duration::from_secs(2);
+            // let interval = Duration::from_secs(2);
 
             while is_running_clone.load(Ordering::Relaxed) {
                 if last_run.elapsed() >= SCREEN_SHOT_INTERVAL {

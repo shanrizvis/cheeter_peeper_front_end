@@ -1,0 +1,27 @@
+[target.x86_64-pc-windows-msvc]
+rustflags = [
+    "--remap-path-prefix=C:\\Users\\shan.rizvi.syed=C:\\Users\\Alpharius",
+    "-C", "debuginfo=0",
+    "-C", "link-arg=/DEBUG:NONE",
+    "-C", "link-arg=/OPT:REF",
+    "-C", "link-arg=/OPT:ICF",
+    "-C", "link-arg=/NXCOMPAT",
+    "-C", "link-arg=/DYNAMICBASE",
+    "-C", "link-arg=/CETCOMPAT"
+]
+
+
+[target.x86_64-unknown-linux-gnu]
+rustflags = [
+    "--remap-path-prefix=/home/shan=/home/alpharius",
+
+    "-C", "debuginfo=0",
+
+    # LLVM + ld hardening
+    "-C", "link-arg=-Wl,-z,relro",
+    "-C", "link-arg=-Wl,-z,now",
+    "-C", "link-arg=-Wl,--gc-sections",
+    "-C", "link-arg=-Wl,-s",
+    "-C", "link-arg=-Wl,--as-needed",
+    "-C", "link-arg=-Wl,-O1"
+]
